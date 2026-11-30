@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   review:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
         run: |
           mkdir -p review/website
           cp *.html *.css site.js success.js checkout-return.js zema-tools-logo.png review/website/
-          cp -R assets assortdock review/website/
+          cp -R assets assortdock font-smooth review/website/
           cp README.md review/
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,4 +1,8 @@
-# Font Smooth
+# Zema Tools website
+
+The root is the Zema Tools product directory. Font Smooth now has a dedicated page at `/font-smooth/`; its existing checkout return, legal pages and support URLs remain at their original locations. AssortDock is at `/assortdock/`; Runseta is deployed from its own repository. Legacy root product anchors redirect to the relevant product page.
+
+## Font Smooth
 
 Font Smooth by **Amanuel Yohannes** changes website fonts, text size, line height and letter spacing. This repository contains the static product website; it does not contain the extension builds or license service.
 
@@ -28,7 +32,7 @@ Dodo documents `payment_id`, `status`, `email` and `license_key` as return param
 
 ## Preview and checks
 
-No build step is required. Serve the repository with any static HTTP server, for example `python3 -m http.server 8080`, then open http://localhost:8080. Open `success.html` directly to review missing-purchase recovery. Never put a real license or private QA code in screenshots, commits or public logs.
+No build step is required. Serve the repository with any static HTTP server, for example `python3 -m http.server 8080`, then open http://localhost:8080 for the studio homepage or http://localhost:8080/font-smooth/ for Font Smooth. Open `success.html` directly to review missing-purchase recovery. Never put a real license or private QA code in screenshots, commits or public logs.
 
 The pull-request workflow runs static and browser checks and uploads a **website-review** artifact containing the static preview and screenshots. It does not publish or deploy the website. The preview can also be downloaded as the branch ZIP and served locally.
 

@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
-const pages = ['index.html','success.html','privacy.html','terms.html','refunds.html','rate.html'];
+import { dirname, resolve } from 'node:path';
+const pages = ['index.html','font-smooth/index.html','success.html','privacy.html','terms.html','refunds.html','rate.html'];
 const context = vm.createContext({ URLSearchParams });
 vm.runInContext(readFileSync('checkout-return.js','utf8'), context);
 const parse = context.FontSmoothCheckout.parseCheckoutReturn;
@@ -42,12 +43,12 @@ test('identity, support, price and local resources are consistent', () => {
     for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const value = match[1].replaceAll('&amp;','&');
       if (/^(https?:|mailto:|#)/.test(value)) continue;
-      assert.ok(existsSync(value.split(/[?#]/)[0]), name + ': ' + value);
+      assert.ok(existsSync(resolve(dirname(name), value.split(/[?#]/)[0])), name + ': ' + value);
     }
   }
 });
 test('the live product, quantity and redirect are unchanged', () => {
-  const html = readFileSync('index.html','utf8');
+  const html = readFileSync('font-smooth/index.html','utf8');
   const href = html.match(/data-checkout href="([^"]+)"/)[1].replaceAll('&amp;','&');
   const url = new URL(href);
   assert.equal(url.origin, 'https://checkout.dodopayments.com');
@@ -55,4 +56,15 @@ test('the live product, quantity and redirect are unchanged', () => {
   assert.equal(url.searchParams.get('quantity'), '1');
   assert.equal(url.searchParams.get('redirect_url'), 'https://zematools.github.io/success.html');
   assert.ok(html.includes('$5.99'));
+});
+
+test('studio homepage has brand metadata and all product destinations', () => {
+  const html = readFileSync('index.html','utf8');
+  assert.ok(html.includes('property="og:title" content="Zema Tools | Practical software for everyday work"'));
+  assert.ok(html.includes('href="font-smooth/"'));
+  assert.ok(html.includes('href="assortdock/"'));
+  assert.ok(html.includes('href="https://zematools.github.io/runseta/"'));
+  assert.ok(html.includes('In development'));
+  assert.ok(!html.includes('Your web.<br>'));
+  assert.ok(!html.includes('data-checkout'));
 });
