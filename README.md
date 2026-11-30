@@ -28,7 +28,7 @@ Dodo documents `payment_id`, `status`, `email` and `license_key` as return param
 
 **A return URL is not proof of payment.** The page describes what checkout reported; it cannot independently authenticate a purchase. It never unlocks Pro. Existing server-side license validation in the extension remains responsible for entitlement. Do not add client-side success flags, cached licenses or secrets as substitutes for that validation.
 
-“Find my license” is available in navigation, beside the purchase steps and in the footer. Recovery, Spam/Junk and Promotions guidance, exact activation steps and support remain visible in every return state. Customers are told not to buy again and to contact support with their checkout email and receipt reference (if available), never card details or a full license key. There is no public customer-portal link configured yet, and the static website does not resend email. Support recovery currently uses serviceamanuel@gmail.com. After a successful purchase Dodo sends the license to the checkout email address. Copy has success feedback and a manual fallback when clipboard permissions are blocked.
+“Find my license” is available in navigation, beside the purchase steps and in the footer. Recovery, Spam/Junk and Promotions guidance, exact activation steps and support remain visible in every return state. Customers are told not to buy again and to contact support with their checkout email and receipt reference (if available), never card details or a full license key. There is no public customer-portal link configured yet, and the static website does not resend email. Support recovery currently uses productionszema@gmail.com. After a successful purchase Dodo sends the license to the checkout email address. Copy has success feedback and a manual fallback when clipboard permissions are blocked.
 
 ## Preview and checks
 
@@ -60,13 +60,13 @@ The responsive layout uses Font Smooth’s logo, purple accent, light sections a
 
 ## Support and privacy
 
-[Email Amanuel Yohannes](mailto:serviceamanuel@gmail.com?subject=Font%20Smooth%20support): **serviceamanuel@gmail.com**.
+[Email Amanuel Yohannes](mailto:productionszema@gmail.com?subject=Font%20Smooth%20support): **productionszema@gmail.com**.
 
 Typography preferences stay in browser storage. Font Smooth does not send the text you read to the developer. See [Privacy](privacy.html), [Terms](terms.html) and [Refunds](refunds.html) for the existing licensing, payment and support terms.
 
 ## October 25, 2026 release cleanup
 
-- Extension support and feedback now open email to serviceamanuel@gmail.com. About names Font Smooth and Amanuel Yohannes; the extra GitHub profile row was removed.
+- At that release, extension support and feedback used the previous support inbox. Installed builds may still use that address; the current website support address is listed above. About names Font Smooth and Amanuel Yohannes; the extra GitHub profile row was removed.
 - All three extension builds use version 1.1.0.31; Firefox author metadata is corrected without changing the add-on ID.
 - Website images show the current interface with sample data. No personal browsing data, license keys or QA discount codes are included.
 - User reported the preceding native Edge, Opera and Firefox feature checks passed. Automated extension UI checks use mocked APIs and do not replace those native results.
