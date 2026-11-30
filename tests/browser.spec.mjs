@@ -148,7 +148,7 @@ test('recovery stays visible for absent, incomplete and untrusted returns', asyn
     await expect(page.locator('#emailRecovery')).toBeVisible();
     await expect(page.locator('#emailRecovery')).toContainText('Spam/Junk');
     await expect(page.locator('#activationSteps')).toBeVisible();
-    await expect(page.locator('a[href^="mailto:serviceamanuel@gmail.com"]').first()).toBeVisible();
+    await expect(page.locator('a[href^="mailto:productionszema@gmail.com"]').first()).toBeVisible();
   }
 });
 test('recovery and activation remain usable with JavaScript disabled', async ({ browser }) => {
