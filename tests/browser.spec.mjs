@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-const pages = ['index.html','success.html','privacy.html','terms.html','refunds.html','rate.html'];
+const pages = ['index.html','font-smooth/index.html','success.html','privacy.html','terms.html','refunds.html','rate.html'];
 const key = 'TEST-NOT-A-REAL-LICENSE-12345678';
 const success = '/success.html?status=succeeded&payment_id=pay_test123&license_key='+key+'&email=test%40example.invalid';
 test('buyers can find license recovery before checkout and follow exact activation steps', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/font-smooth/');
   await expect(page.locator('.plan-pro')).toContainText('Use an email address you can access');
   await expect(page.locator('.purchase-guide')).toContainText('Settings → Activate a license');
   await expect(page.locator('.purchase-guide')).toContainText('Spam/Junk');
@@ -17,6 +17,7 @@ test('buyers can find license recovery before checkout and follow exact activati
   await expect(page.locator('#activationSteps')).toContainText('Activate a license');
   await expect(page.locator('#licenseBox')).not.toBeVisible();
   await page.goto('/#pricing');
+  await expect(page).toHaveURL(/\/font-smooth\/#pricing$/);
   await page.locator('.purchase-guide').getByRole('link', { name: 'Find my license' }).click();
   await expect(page).toHaveURL(/\/success.html$/);
 });
@@ -29,7 +30,7 @@ test('all pages: responsive layout, accessible controls and local links', async 
     for (const path of pages) {
       await page.goto('/'+path);
       await page.evaluate(() => document.fonts.ready);
-      if (path === 'index.html') {
+      if (path === 'font-smooth/index.html') {
         for (const image of await page.locator('[data-zoom] img').all()) {
           await image.scrollIntoViewIfNeeded();
           await expect.poll(() => image.evaluate(el => el.complete && el.naturalWidth > 0), { message: 'Current interface screenshot loads' }).toBe(true);
@@ -47,7 +48,7 @@ test('all pages: responsive layout, accessible controls and local links', async 
       if (width === 390 || width === 1440) {
         const result = await new AxeBuilder({ page }).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
         expect(result.violations, JSON.stringify(result.violations)).toEqual([]);
-        await page.screenshot({ path: testInfo.outputPath(path+'-'+width+'.png'), fullPage: true });
+        await page.screenshot({ path: testInfo.outputPath(path.replaceAll('/','-')+'-'+width+'.png'), fullPage: true });
       }
       if (width === 1440) {
         const targets = await page.locator('a[href]').evaluateAll(nodes => nodes.map(n => n.href).filter(h => h.startsWith(location.origin)));
@@ -63,7 +64,7 @@ test('all pages: responsive layout, accessible controls and local links', async 
   expect(errors).toEqual([]);
 });
 test('FAQ, skip link and screenshot dialog work with the keyboard', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/font-smooth/');
   await page.keyboard.press('Tab');
   await expect(page.locator('.skip-link')).toBeFocused();
   await page.keyboard.press('Enter');
@@ -159,4 +160,14 @@ test('recovery and activation remain usable with JavaScript disabled', async ({ 
   await expect(page.locator('#activationSteps')).toBeVisible();
   await expect(page.locator('noscript')).toBeVisible();
   await context.close();
+});
+
+test('studio homepage links to the dedicated products', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toContainText('Practical software');
+  await expect(page.getByRole('link', { name: 'Explore AssortDock' })).toHaveAttribute('href','assortdock/');
+  await expect(page.getByRole('link', { name: 'Explore Runseta' })).toHaveAttribute('href','https://zematools.github.io/runseta/');
+  await page.getByRole('link', { name: 'Explore Font Smooth' }).click();
+  await expect(page).toHaveURL(/\/font-smooth\/$/);
+  await expect(page.locator('h1')).toContainText('Your web.');
 });
