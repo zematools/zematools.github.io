@@ -76,3 +76,12 @@ test('all public AssortDock contact addresses use the business inbox', () => {
     assert.ok(!html.includes('serviceamanuel@gmail.com'), name);
   }
 });
+
+test('published products have direct store links and AssortDock has a search fallback', () => {
+  const root = readFileSync('index.html','utf8');
+  const assort = readFileSync('assortdock/index.html','utf8');
+  for (const url of ["https://apps.microsoft.com/detail/9PM5G944CXTD","https://apps.microsoft.com/detail/9pf3g01pwppg","https://addons.mozilla.org/firefox/addon/font-smooth/","https://microsoftedge.microsoft.com/addons/detail/font-smooth/cjlipbnnehajonaealcogpnlbedjneii","https://addons.opera.com/en/extensions/details/font-smooth/"]) assert.ok(root.includes('href="'+url+'"'), url);
+  assert.equal((assort.match(/href="https:\/\/apps\.microsoft\.com\/detail\/9PM5G944CXTD"/g)||[]).length,2);
+  assert.ok(assort.includes('search for <strong>AssortDock</strong>'));
+  assert.ok(!assort.includes('Ask about the Windows download'));
+});
