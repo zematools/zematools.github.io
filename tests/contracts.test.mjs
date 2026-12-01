@@ -34,10 +34,10 @@ test('only a current, unambiguous succeeded return can display a key', () => {
 test('identity, support, price and local resources are consistent', () => {
   for (const name of [...pages, 'README.md']) {
     const html = readFileSync(name, 'utf8');
-    assert.ok(!html.includes('productionszema@gmail.com'), name);
+    assert.ok(!html.includes('serviceamanuel@gmail.com'), name);
     assert.ok(!html.includes('$7.99'), name);
     assert.ok(html.includes('Amanuel Yohannes'), name);
-    assert.ok(html.includes('serviceamanuel@gmail.com'), name);
+    assert.ok(html.includes('productionszema@gmail.com'), name);
     if (!name.endsWith('.html')) continue;
     assert.equal((html.match(/<main\b/g)||[]).length, 1, name);
     for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -67,4 +67,12 @@ test('studio homepage has brand metadata and all product destinations', () => {
   assert.ok(html.includes('In development'));
   assert.ok(!html.includes('Your web.<br>'));
   assert.ok(!html.includes('data-checkout'));
+});
+
+test('all public AssortDock contact addresses use the business inbox', () => {
+  for (const name of ['assortdock/index.html','assortdock/privacy.html','assortdock/support.html','assortdock-license.html']) {
+    const html = readFileSync(name,'utf8');
+    assert.ok(html.includes('productionszema@gmail.com'), name);
+    assert.ok(!html.includes('serviceamanuel@gmail.com'), name);
+  }
 });
